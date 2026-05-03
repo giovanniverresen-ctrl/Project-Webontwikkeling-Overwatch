@@ -1,0 +1,25 @@
+<%- include("header") %>
+    <main class="container my-4">
+        <h1 class="mb-4">Pas <%= character.alias %></h1>
+        <form action="/character=<%= character.alias %>/<%= character.id %>/update" method="post">
+            <fieldset class="border p-3 mb-4 rounded">
+                <legend class="w-auto px-2 h5">Basic Information</legend>
+
+                <label for="inputName" class="form-label">Name:</label>
+                <input type="text" id="inputName" name="alias" class="form-control mb-3" value="<%= character.alias %>" required>
+
+                <label for="inputBase_hp" class="form-label">Base Hp:</label>
+                <input type="text" id="inputBase_hp" name="base_hp" class="form-control mb-3" value="<%= character.base_hp %>" required>
+
+                <label for="roleSelected" class="form-label">Role:</label>
+                <select name="role" id="roleSelected" class="form-select mb-2">
+                    <option value="Damage" <%= character.role === "Damage" ? "selected" : ""%>>Damage</option>
+                    <option value="Tank" <%= character.role === "Tank" ? "selected" : ""%>>Tank</option>
+                    <option value="Support" <%= character.role === "Support" ? "selected" : ""%>>Support</option>
+                </select>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Wijzigingen Opslaan</button>
+        </form>
+    </main>
+</body>
+</html>

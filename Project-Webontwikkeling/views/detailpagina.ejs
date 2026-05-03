@@ -1,0 +1,21 @@
+    <main>
+        <img src="<%= character.portrait_url %>" alt="Afbeedling van <%= character.alias %>" height="100px" width="100px">
+        <h2><%= character.alias %></h2>
+        <p><%= character.bio %></p>
+        <br>
+        <p><strong>Role: </strong><%= character.role %></p>
+        <p><strong>Base_HP: </strong><%= character.base_hp %></p>
+        <p><strong>Abilities: </strong></p>
+        <% for (const ability of character.abilities) { %>
+            <ul>
+                <li><%= ability %></li>
+            </li>
+            </ul>
+        <% } %>
+        <p><strong>original_hero: </strong><%= character.is_original_hero ? "🟩" : "🟥" %></p>
+        <p><strong>release_date: </strong><%= character.release_date %></p>
+        <%#<p><strong><a href="/overview2/Regions.id/Regions">home_region</a></strong></p>%>
+    </main>
+    <footer></footer>
+</body>
+</html>

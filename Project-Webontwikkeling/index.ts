@@ -1,33 +1,10 @@
-import type { Characters } from "./type";
-import type { Regions } from "./type";
+//import type { Characters } from "./type";
+//import type { Regions } from "./type";
+import { getCharacters, getRegions } from "./data";
 import readline from "readline-sync";
 
 const menuItems : string[] = ["View all data", "Filter by ID", "Exit"];
 let exit:boolean = false;
-
-async function getCharacters(): Promise<Characters[]>{
-    try {
-        const response = await fetch("https://raw.githubusercontent.com/giovanniverresen-ctrl/Dataset-Project-WebOntwikkeling/refs/heads/main/Dateset-Project/json/Characters.json")
-        const data:Characters[] = await response.json();
-        return data;
-    }
-    catch (error:any){
-        return error;
-    }
-};
-
-async function getRegions(): Promise<Regions[]> {
-    try {
-        const response = await fetch("https://raw.githubusercontent.com/giovanniverresen-ctrl/Dataset-Project-WebOntwikkeling/refs/heads/main/Dateset-Project/json/Regions.json");
-        const data: Regions[] = await response.json();
-        return data;
-    }
-    catch (error:any){
-        return error;
-    } 
-
-    
-}
 
 function ShowAllCharacters (character : Characters[]){
     console.log("--- All Characters ---")

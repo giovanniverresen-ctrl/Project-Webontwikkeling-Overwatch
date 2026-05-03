@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<style>
+    .sort-link {
+        transition: background-color 0.2s, color 0.2s;
+    }
+    .sort-link:hover {
+        background-color: #e2e6ea; /* Een iets donkerder grijs voor het vakje */
+        color: #6c757d !important; /* Maakt de tekst een lichter grijs (Bootstrap secondary color) */
+        text-decoration: none;     /* Zorgt dat er écht geen lijntje onder komt op hover */
+    }
+</style>
+<body>
+    <header class="bg-white border-bottom shadow">
+        <nav class="position-relative d-flex flex-row align-items-center p-3 px-md-4">
+
+            <a class="h5 my-0 mr-auto font-weight-bold text-dark" style="text-decoration: none;" href="/">Overwatch</a>
+
+            <form action="<%= activePage === "overview" ? "/overview" : "/overview2" %>" method="get" class="position-absolute m-0" style="left: 50%; transform: translateX(-50%); width: 350px;">
+               <input class="form-control form-control-sm w-100" type="search" id="search" name="<%= activePage === "overview" ? "searchCharacter" : "searchRegion" %>" value="<%= activePage === "overview" ? searchCharacter || "" : searchRegion || "" %>" oninput="this.form.submit()" placeholder="<%= activePage === "overview" ? "Search for a character... 🔎" : "Search for a region... 🔎" %>">
+            </form>
+
+            <ul class="nav d-flex align-items-center m-0 p-0 ml-auto" style="list-style: none;">
+                <li class="nav-item">
+                    <a class="p-2 text-dark" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <% if (activePage === "overview") { %>
+                        <a class="p-2 text-dark" href="/overview2">Regions</a>
+                    <% } else { %> 
+                        <a class="p-2 text-dark" href="/overview">Characters</a>
+                    <% } %>               
+                </li>
+                <li class="nav-item ml-3">
+                    <a class="btn btn-outline-primary" href="#">Sign up</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
