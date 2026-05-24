@@ -21,11 +21,11 @@
         <nav class="position-relative d-flex flex-row align-items-center p-3 px-md-4">
 
             <a class="h5 my-0 mr-auto font-weight-bold text-dark" style="text-decoration: none;" href="/">Overwatch</a>
-
+        <% if (activePage === "overview" || activePage === "overview2") { %>
             <form action="<%= activePage === "overview" ? "/overview" : "/overview2" %>" method="get" class="position-absolute m-0" style="left: 50%; transform: translateX(-50%); width: 350px;">
-               <input class="form-control form-control-sm w-100" type="search" id="search" name="<%= activePage === "overview" ? "searchCharacter" : "searchRegion" %>" value="<%= activePage === "overview" ? searchCharacter || "" : searchRegion || "" %>" oninput="this.form.submit()" placeholder="<%= activePage === "overview" ? "Search for a character... 🔎" : "Search for a region... 🔎" %>">
+               <input class="form-control form-control-sm w-100" type="search" id="search" name="<%= activePage === "overview" ? "searchCharacter" : "searchRegion" %>" value="<%= activePage === "overview" ? searchCharacter : searchRegion %>" oninput="this.form.submit()" placeholder="<%= activePage === "overview" ? "Search for a character... 🔎" : "Search for a region... 🔎" %>">
             </form>
-
+        <% } %>
             <ul class="nav d-flex align-items-center m-0 p-0 ml-auto" style="list-style: none;">
                 <li class="nav-item">
                     <a class="p-2 text-dark" href="/">Home</a>
@@ -38,7 +38,9 @@
                     <% } %>               
                 </li>
                 <li class="nav-item ml-3">
-                    <a class="btn btn-outline-primary" href="#">Sign up</a>
+                    <form action="/logout" method="post">
+                       <button type="submit">Logout</button>
+                    </form>
                 </li>
             </ul>
         </nav>

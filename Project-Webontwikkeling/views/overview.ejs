@@ -1,6 +1,21 @@
-<%- include("header") %>
+<%- include("partials/header") %>
 
     <main class="container my-4">
+        <% if (message) { %>
+            <div id="flash-message" class="alert alert-<%= message.type === 'error' ? 'danger' : 'success' %> shadow-sm">
+                <%= message.message %>
+            </div>
+            <script>
+                setTimeout(() => {
+                    const alertNode = document.getElementById('flash-message');
+                    if (alertNode) {
+                        alertNode.style.transition = "opacity 0.5s ease";
+                        alertNode.style.opacity = "0";
+                        setTimeout(() => alertNode.remove(), 500); // Wacht tot het faden klaar is
+                    }
+                }, 3000); // 3000 milliseconden = 3 seconden
+            </script>
+        <% } %>
         <h1 class="mb-4">Overzicht Characters</h1>
         <div class="table-responsive shadow-sm rounded">
 
@@ -8,7 +23,7 @@
             <thead>
                 <tr class="align-middle">
                     <th class="p-0">
-                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter || "" %>&sortfieldCharacters=alias&sortfieldCharactersDirection=<%= sortfieldCharacters === "alias" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
+                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter%>&sortfieldCharacters=alias&sortfieldCharactersDirection=<%= sortfieldCharacters === "alias" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
                             Name
                             <%= sortfieldCharacters === "alias" ? (sortfieldCharactersDirection === "asc" ? "↑" : "↓") : ""%>
                         </a>
@@ -16,13 +31,13 @@
                     <th class="p-2">Rol</th>
                     <th class="p-2">original</th>
                     <th class="p-0">
-                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter || "" %>&sortfieldCharacters=home_region.name&sortfieldCharactersDirection=<%= sortfieldCharacters === "home_region.name" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
+                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter%>&sortfieldCharacters=home_region.name&sortfieldCharactersDirection=<%= sortfieldCharacters === "home_region.name" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
                             Region
                             <%= sortfieldCharacters === "home_region.name" ? (sortfieldCharactersDirection === "asc" ? "↑" : "↓") : ""%>
                         </a>
                     </th>
                     <th class="p-0">
-                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter || "" %>&sortfieldCharacters=release_date&sortfieldCharactersDirection=<%= sortfieldCharacters === "release_date" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
+                        <a class="d-block p-2 text-dark sort-link" style="text-decoration: none;" href="/overview?searchCharacter=<%= searchCharacter%>&sortfieldCharacters=release_date&sortfieldCharactersDirection=<%= sortfieldCharacters === "release_date" && sortfieldCharactersDirection === "asc" ? "desc" : "asc" %>">
                             Release Datum
                             <%= sortfieldCharacters === "release_date" ? (sortfieldCharactersDirection === "asc" ? "↑" : "↓") : ""%>
                         </a>
@@ -38,7 +53,15 @@
                     <td><%= character.is_original_hero ? "🟩" : "🟥"%></td>
                     <td><%= character.home_region.name %></td>
                     <td><%= character.release_date %></td>
-                    <td><a class="btn btn-warning btn-sm" onclick="event.stopPropagation();"  href="/character=<%= character.alias %>/<%= character.id %>/update">Update</a></td>
+                    
+                    <td>
+                        <% if(user && user.role === "ADMIN") { %>
+                        <a class="btn btn-warning btn-sm" onclick="event.stopPropagation();"  href="/overview/update/<%= character.id %>/<%= character.alias %>">Update</a>
+                        <form action="/overview/delete/<%= character.id %>/<%= character.alias %>" method="post">
+                            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                        <% } %>
+                    </td>
                 </tr>
                 <% } %>
             </tbody>
@@ -46,4 +69,4 @@
         </div>
     </main>
 
-<%- include("footer") %>
+<%- include("partials/footer") %>

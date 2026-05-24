@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Registreren</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main class="container my-4 flex-grow-1">
+        <h1 class="mb-4">Registreren</h1>
+        
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+
+        <form action="/register" method="post">
+            <fieldset class="border p-3 mb-4 rounded">
+                <legend class="w-auto px-2 h5">Nieuw Account Maken</legend>
+
+                <label for="username" class="form-label">Username:</label>
+                <input type="text" id="username" name="username" class="form-control mb-3" required>
+
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" id="password" name="password" class="form-control mb-3" required>
+            </fieldset>
+
+            <button type="submit" class="btn btn-success">Registreren</button>
+            <a href="/login" class="btn btn-link">Heb je al een account? Log in</a>
+        </form>
+    </main>
+    <%- include("partials/footer") %>

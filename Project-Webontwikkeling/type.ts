@@ -1,4 +1,7 @@
+import { ObjectId } from "mongodb"
+
 export interface Characters {
+    _id?: ObjectId,
     id: string,
     alias: string, // 2
     bio: string, // 3
@@ -12,8 +15,21 @@ export interface Characters {
 }
 
 export interface Regions {
+    _id?: ObjectId,
     id : string,
     name: string,
     country: string,
     type: string
+}
+
+export interface User {
+    _id?: ObjectId,
+    username: string,
+    password?: string,
+    role: "ADMIN" | "USER";
+}
+
+export interface FlashMessage {
+    type: "error" | "success",
+    message : string;
 }

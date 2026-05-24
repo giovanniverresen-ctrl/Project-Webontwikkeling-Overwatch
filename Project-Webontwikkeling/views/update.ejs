@@ -1,7 +1,7 @@
-<%- include("header") %>
+<%- include("partials/header") %>
     <main class="container my-4">
         <h1 class="mb-4">Pas <%= character.alias %></h1>
-        <form action="/character=<%= character.alias %>/<%= character.id %>/update" method="post">
+        <form action="/overview/update/<%= character.id %>/<%= character.alias %>" method="post">
             <fieldset class="border p-3 mb-4 rounded">
                 <legend class="w-auto px-2 h5">Basic Information</legend>
 
@@ -20,6 +20,4 @@
             </fieldset>
             <button type="submit" class="btn btn-primary">Wijzigingen Opslaan</button>
         </form>
-    </main>
-</body>
-</html>
+<%- include("partials/footer") %>

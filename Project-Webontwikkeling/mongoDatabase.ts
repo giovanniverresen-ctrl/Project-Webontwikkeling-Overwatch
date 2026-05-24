@@ -1,13 +1,15 @@
-import { Characters, Regions } from "./type";
+import { Characters, Regions, User } from "./type";
 import { envConfig } from "./config";
 import { Collection, MongoClient, ObjectId} from "mongodb";
+import bcrypt from "bcrypt";
 
-const url = `${envConfig.mongoUrlFirstPart}${envConfig.mongoUser}:${envConfig.mongoPassword}${envConfig.mongoUrlLastPart}`;
+export const url = `${envConfig.mongoUrlFirstPart}${envConfig.mongoUser}:${envConfig.mongoPassword}${envConfig.mongoUrlLastPart}`;
 const client = new MongoClient(url);
 
 const db = client.db("Project-Webontwikkeling-Overwatch");
 const charactersCollection : Collection<Characters> = db.collection("Characters");
 const regionsCollection : Collection<Regions> = db.collection("Region");
+const usersCollection : Collection<User> = db.collection("Login-Express");
 
 async function dataCharacters(): Promise<Characters[]>{
     try {
@@ -46,6 +48,38 @@ export async function dataRegions(): Promise<Regions[]> {
         return error;
         // return [] 
     }
+}
+
+export async function createInitialUser(){
+    const saltRounds: number = 10;
+    if (await usersCollection.countDocuments() > 0) {
+        return;
+    }
+    const adminUsername: string | undefined = envConfig.adminUsername;
+    const adminPassword: string  | undefined = envConfig.adminPassword;
+    const userUsername: string | undefined = envConfig.userUsername;
+    const userPassword: string | undefined = envConfig.userPassword;
+
+    if (adminUsername === undefined || adminPassword == undefined) {
+        throw new Error("Admin username or password is missing in the environment!")
+    }
+    if (userUsername === undefined || userPassword == undefined) {
+        throw new Error("User username or password is missing in the environment!")
+    }
+    const hashedAdminPassword = await bcrypt.hash(adminPassword, saltRounds);
+    const hashedUserPassword = await bcrypt.hash(userPassword, saltRounds);
+    await usersCollection.insertMany([
+        {
+            username: adminUsername,
+            password: hashedAdminPassword,
+            role: "ADMIN"
+        },
+        {
+            username: userUsername,
+            password: hashedUserPassword,
+            role: "USER"
+        }
+    ])
 }
 
 export async function connect() {
@@ -104,6 +138,7 @@ async function seed() {
             else {
                 console.log("Datebase was not empty");
             }
+            await createInitialUser();
         }
     } catch (error) {
         console.error("Error while seeding the database!",error);
@@ -138,18 +173,63 @@ export async function getRegionById(id: string): Promise<Regions> {
     return regionById;
 }
 
-export async function updateCharacter(character: Partial<Characters>) {
+export async function updateCharacter(id : string,character: Partial<Characters>) {
     try {
-        const result = await charactersCollection.updateOne({id: character.id}, {$set: {
-            alias: character.alias,
-            base_hp: character.base_hp,
-            role: character.role,
-        }
-    });
+        const result = await charactersCollection.updateOne(
+            {id: id}, 
+            {$set: character}
+    );
         return result;
     } catch (error) {
         console.error(`fout in de database bij updating character`);
         throw error;
     }
 }
+
+export async function deleteCharacter(id: string){
+    try {
+        return await charactersCollection.deleteOne({id: id});
+    } catch (error) {
+        console.error(`fout in de database bij deleting character`);
+        throw error;
+    }
     
+}
+
+export async function login(username: string, password: string){
+        if (username === "" || password === "") {
+            throw new Error("Username or password is required");
+        }
+        const user: User | null = await usersCollection.findOne<User>({username: username});
+        if (user){
+            if (await bcrypt.compare(password, user.password!)) {
+                return user;
+            } else {
+                throw new Error("Incorrect password");
+            }
+        } else {
+            throw new Error("User not found");
+        } 
+}
+    
+export async function register(username: string, password: string){
+    if (username === "" || password === "") {
+        throw new Error("Vul een gebruikersnaam en wachtwoord in.");
+    }
+    
+    // Controleer of de gebruiker al bestaat
+    const existingUser = await usersCollection.findOne({username: username});
+    if (existingUser) {
+        throw new Error("Deze gebruikersnaam bestaat al. Kies een andere.");
+    }
+
+    // Wachtwoord veilig hashen en de gebruiker opslaan (standaard als USER)
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    
+    await usersCollection.insertOne({
+        username: username,
+        password: hashedPassword,
+        role: "USER"
+    });
+}
